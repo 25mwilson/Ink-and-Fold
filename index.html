@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Ink & Fold Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+
+html{scroll-behavior:smooth;}
+
+body{
+font-family:'Quicksand',sans-serif;
+background:#f3e9e2;
+margin:0;
+text-align:center;
+color:#4a3f35;
+}
+
+header{
+background:#7a5c49;
+color:white;
+padding:40px;
+border-bottom-left-radius:40px;
+border-bottom-right-radius:40px;
+}
+
+h1{
+font-family:'Pacifico',cursive;
+font-size:42px;
+margin:0;
+}
+
+nav a{
+background:#d8c3b4;
+padding:10px 18px;
+margin:5px;
+border-radius:20px;
+text-decoration:none;
+color:#4a3f35;
+font-weight:600;
+}
+
+section{
+background:white;
+margin:40px auto;
+padding:30px;
+width:85%;
+max-width:900px;
+border-radius:25px;
+box-shadow:0 6px 15px rgba(0,0,0,0.1);
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+.product{
+background:#faf6f2;
+padding:15px;
+border-radius:20px;
+}
+
+.product img{
+width:100%;
+border-radius:15px;
+}
+
+.button{
+background:#7a5c49;
+color:white;
+padding:10px 20px;
+border-radius:20px;
+display:inline-block;
+margin-top:10px;
+cursor:pointer;
+border:none;
+}
+
+.cart{
+position:fixed;
+top:20px;
+right:20px;
+background:#7a5c49;
+color:white;
+padding:10px 15px;
+border-radius:20px;
+cursor:pointer;
+}
+
+.cartPanel{
+position:fixed;
+top:80px;
+right:20px;
+background:white;
+padding:20px;
+border-radius:20px;
+box-shadow:0 6px 15px rgba(0,0,0,0.2);
+display:none;
+width:250px;
+text-align:left;
+}
+
+.notification{
+position:fixed;
+top:80px;
+right:20px;
+background:#7a5c49;
+color:white;
+padding:12px 18px;
+border-radius:20px;
+display:none;
+}
+
+.checkout{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+display:none;
+align-items:center;
+justify-content:center;
+}
+
+.checkout-box{
+background:white;
+padding:30px;
+border-radius:25px;
+width:80%;
+max-width:600px;
+}
+
+.checkout-box img{
+width:100%;
+border-radius:20px;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:10px;
+}
+
+.gallery img{
+width:100%;
+border-radius:20px;
+}
+
+details{
+background:#faf6f2;
+margin:10px 0;
+padding:10px;
+border-radius:15px;
+}
+
+textarea,select,input{
+width:80%;
+padding:10px;
+margin:10px;
+border-radius:10px;
+border:1px solid #ccc;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Ink & Fold Studio</h1>
+<p>Handmade cards created with care</p>
+
+<nav>
+<a href="#products">Products</a>
+<a href="#gallery">Gallery</a>
+<a href="#order">Order</a>
+<a href="#faq">FAQs</a>
+</nav>
+
+</header>
+
+<div class="cart" onclick="toggleCart()">
+Cart (<span id="cartCount">0</span>)
+</div>
+
+<div class="cartPanel" id="cartPanel">
+<h3>Your Cart</h3>
+<div id="cartItems"></div>
+<p><b>Total: £<span id="cartTotal">0</span></b></p>
+</div>
+
+<div class="notification" id="notification">
+✓ Added to cart
+</div>
+
+
+<section id="products">
+
+<h2>Our Cards</h2>
+
+<div class="products">
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48">
+<h3>Pre-Made Handmade Card</h3>
+<p>£2.50</p>
+<button class="button" onclick="openCheckout('premade')">Buy Now</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659">
+<h3>Personalised Text Card</h3>
+<p>£3</p>
+<button class="button" onclick="openCheckout('text')">Buy Now</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71">
+<h3>Personalised Drawing Card</h3>
+<p>£4</p>
+<button class="button" onclick="openCheckout('drawing')">Buy Now</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8">
+<h3>Premium Pack</h3>
+<p>£15</p>
+<button class="button" onclick="openCheckout('premium')">Buy Now</button>
+</div>
+
+</div>
+
+</section>
+
+
+<section id="gallery">
+
+<h2>Gallery</h2>
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48">
+<img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659">
+<img src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71">
+<img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8">
+
+</div>
+
+</section>
+
+
+<section id="order">
+
+<h2>Order Form</h2>
+
+<form action="mailto:25mwilson@saintcecilias.london" method="post" enctype="text/plain">
+
+<select id="productSelect" name="Product" onchange="updateForm()">
+
+<option value="">Choose product</option>
+
+<option value="premade">Pre-Made Card</option>
+<option value="text">Text Card</option>
+<option value="drawing">Drawing Card</option>
+<option value="premium">Premium Pack</option>
+
+</select>
+
+<div id="occasionBox" style="display:none">
+
+<select name="Occasion">
+<option>Happy Birthday</option>
+<option>Merry Christmas</option>
+<option>Happy Easter</option>
+<option>Congratulations</option>
+<option>See You Soon</option>
+<option>Get Well Soon</option>
+<option>Thank You</option>
+<option>Good Luck</option>
+<option>Thinking of You</option>
+<option>Welcome Baby</option>
+</select>
+
+</div>
+
+<div id="textBox" style="display:none">
+<textarea name="TextMessage" placeholder="Write your message"></textarea>
+</div>
+
+<div id="drawingBox" style="display:none">
+<textarea name="DrawingRequest" placeholder="Describe the drawing"></textarea>
+</div>
+
+<div id="premiumBox" style="display:none"></div>
+
+<input type="email" name="CustomerEmail" placeholder="Your email">
+
+<textarea name="Notes" placeholder="Additional notes"></textarea>
+
+<br>
+
+<button class="button" type="submit">Send Order</button>
+
+<br><br>
+
+<a class="button" href="https://paypal.me/" target="_blank">Proceed to PayPal</a>
+
+</form>
+
+</section>
+
+
+<section id="faq">
+
+<h2>FAQs</h2>
+
+<details>
+<summary>How long does delivery take?</summary>
+<p>Cards are usually prepared within a few days.</p>
+</details>
+
+</section>
+
+
+<div class="checkout" id="checkout">
+
+<div class="checkout-box">
+
+<img id="checkoutImg">
+
+<h2 id="checkoutTitle"></h2>
+
+<p id="checkoutDesc"></p>
+
+<p><b id="checkoutPrice"></b></p>
+
+<button class="button" onclick="addToCart()">Add to Cart</button>
+
+<button class="button" onclick="goToOrder()">Buy Now</button>
+
+<br><br>
+
+<button onclick="closeCheckout()">Close</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+let cart={}
+let prices={premade:2.5,text:3,drawing:4,premium:15}
+let selectedProduct=""
+
+function openCheckout(type){
+
+selectedProduct=type
+
+let img=""
+let title=""
+let desc=""
+let price=""
+
+if(type=="premade"){
+img="https://images.unsplash.com/photo-1549465220-1a8b9238cd48"
+title="Pre-Made Handmade Card"
+desc="A beautifully handmade ready-made card perfect for birthdays and celebrations."
+price="£2.50"
+}
+
+if(type=="text"){
+img="https://images.unsplash.com/photo-1511988617509-a57c8a288659"
+title="Personalised Text Card"
+desc="Add your own short message (3-4 words) to a handmade card."
+price="£3.00"
+}
+
+if(type=="drawing"){
+img="https://images.unsplash.com/photo-1505576399279-565b52d4ac71"
+title="Personalised Drawing Card"
+desc="A completely custom card with a drawing and message."
+price="£4.00"
+}
+
+if(type=="premium"){
+img="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8"
+title="Premium Pack"
+desc="Choose any five cards and save on delivery."
+price="£15.00"
+}
+
+document.getElementById("checkoutImg").src=img
+document.getElementById("checkoutTitle").innerText=title
+document.getElementById("checkoutDesc").innerText=desc
+document.getElementById("checkoutPrice").innerText=price
+
+document.getElementById("checkout").style.display="flex"
+
+}
+
+function closeCheckout(){
+document.getElementById("checkout").style.display="none"
+}
+
+function addToCart(){
+
+if(!cart[selectedProduct]) cart[selectedProduct]=0
+cart[selectedProduct]++
+
+updateCart()
+
+let note=document.getElementById("notification")
+note.style.display="block"
+
+setTimeout(()=>{note.style.display="none"},2000)
+
+}
+
+function updateCart(){
+
+let count=0
+let total=0
+let html=""
+
+for(let item in cart){
+count+=cart[item]
+total+=prices[item]*cart[item]
+html+=item+" x"+cart[item]+"<br>"
+}
+
+document.getElementById("cartCount").innerText=count
+document.getElementById("cartItems").innerHTML=html
+document.getElementById("cartTotal").innerText=total.toFixed(2)
+
+}
+
+function toggleCart(){
+let panel=document.getElementById("cartPanel")
+panel.style.display=panel.style.display=="block"?"none":"block"
+}
+
+function goToOrder(){
+
+closeCheckout()
+
+document.getElementById("productSelect").value = selectedProduct
+
+updateForm()
+
+document.getElementById("order").scrollIntoView()
+
+}
+
+function updateForm(){
+
+let p=document.getElementById("productSelect").value
+
+document.getElementById("occasionBox").style.display=p=="premade"?"block":"none"
+document.getElementById("textBox").style.display=p=="text"||p=="drawing"?"block":"none"
+document.getElementById("drawingBox").style.display=p=="drawing"?"block":"none"
+
+let premiumBox=document.getElementById("premiumBox")
+
+if(p=="premium"){
+
+premiumBox.style.display="block"
+premiumBox.innerHTML=""
+
+for(let i=1;i<=5;i++){
+
+premiumBox.innerHTML+=`
+<details>
+<summary>Card ${i}</summary>
+
+<select name="Card${i}Type" onchange="updatePremium(${i})" id="cardType${i}">
+<option value="">Choose card type</option>
+<option value="premade">Pre-Made</option>
+<option value="text">Text</option>
+<option value="drawing">Drawing</option>
+</select>
+
+<div id="premiumExtra${i}"></div>
+
+</details>
+`
+
+}
+
+}else{
+premiumBox.style.display="none"
+}
+
+}
+
+function updatePremium(n){
+
+let type=document.getElementById("cardType"+n).value
+let box=document.getElementById("premiumExtra"+n)
+
+if(type=="premade"){
+box.innerHTML=`<select name="Card${n}Occasion">
+<option>Happy Birthday</option>
+<option>Merry Christmas</option>
+<option>Happy Easter</option>
+<option>Congratulations</option>
+<option>See You Soon</option>
+<option>Get Well Soon</option>
+<option>Thank You</option>
+<option>Good Luck</option>
+<option>Thinking of You</option>
+<option>Welcome Baby</option>
+</select>`
+}
+
+if(type=="text"){
+box.innerHTML=`<textarea name="Card${n}Text" placeholder="Card ${n} message"></textarea>`
+}
+
+if(type=="drawing"){
+box.innerHTML=`<textarea name="Card${n}Text" placeholder="Card ${n} message"></textarea>
+<textarea name="Card${n}Drawing" placeholder="Card ${n} drawing description"></textarea>`
+}
+
+}
+
+</script>
+
+</body>
+</html>
